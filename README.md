@@ -16,13 +16,17 @@ Because the repo is public, everything in it can be read, including this README 
 │   ├── sales-books.html
 │   └── palletizing-flyer.html
 ├── css/style.css               All styles (tokens, grid, figures, lightbox, print)
-├── js/main.js                  Header, editor-notes toggle, lightbox, scroll reveal
+├── js/main.js                  Header, light/dark toggle, editor-notes toggle, lightbox, scroll reveal
 └── images/
     ├── maps/  esg-2024/  annual-reports/  sales-books/  palletizing-flyer/
     └── <name>.jpg (2000px wide) and <name>-sm.jpg (1000px wide) for every image
 ```
 
 Paths are relative: pages in `projects/` reach shared files with `../css/`, `../js/` and `../images/`. The repo root is the site root, so the host publishes the folder as-is.
+
+## Light and dark mode
+
+The site opens in **dark mode**. The **Light / Dark** link at the end of the main menu switches it, and the choice is remembered in that browser (`kjf-theme` in localStorage). A small script in each page's `<head>` applies the saved theme before the page draws, so there's no flash. Colors live as variables at the top of `css/style.css`: the light set in `:root`, the dark set right below it. In dark mode the mockup images are dimmed very slightly (`--img-dim`) and come to full brightness on hover. Printing always uses the light colors.
 
 ## Editor notes (yellow highlights)
 

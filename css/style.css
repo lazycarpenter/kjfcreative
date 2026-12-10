@@ -16,6 +16,11 @@
   --accent: #b5441b;          /* one warm accent, used sparingly */
   --note-bg: #fff1b8;
   --note-ink: #5a4a00;
+  --panel-bg: #161615;        /* "case study in progress" panel */
+  --panel-ink: #f5f4f0;
+  --detail-bg: #fff;          /* white mat behind detail crops */
+  --img-dim: none;
+  color-scheme: light;
 
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -36,6 +41,26 @@
   --step-2: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
   --step-3: clamp(2.2rem, 1.4rem + 3vw, 4rem);
   --step-4: clamp(2.6rem, 1.4rem + 4.6vw, 5.75rem);
+}
+
+
+/* Dark theme (default; html[data-theme] is set in each page head from localStorage).
+   Warm charcoal rather than black, so the light-gray mockups sit on it like prints on a desk. */
+:root:not([data-theme="light"]) {
+  --paper: #1b1a18;
+  --paper-2: #24231f;
+  --ink: #ebe8e1;
+  --ink-2: #c8c5bd;
+  --muted: #9b988f;
+  --rule: #3a3833;
+  --accent: #e4865c;
+  --note-bg: #4a3d0c;
+  --note-ink: #ffe68f;
+  --panel-bg: #2b2a26;
+  --panel-ink: #ebe8e1;
+  --detail-bg: #e9e7e1;
+  --img-dim: brightness(.93);
+  color-scheme: dark;
 }
 
 /* 2. Base ------------------------------------------------------------------ */
@@ -124,6 +149,12 @@ p:last-child { margin-bottom: 0; }
   border-radius: 999px; padding: 6px 14px; margin-top: 12px;
 }
 .notes-toggle:hover { border-color: var(--ink); }
+.theme-toggle {
+  font: inherit; font-size: 0.9375rem; color: inherit; cursor: pointer;
+  background: none; border: 0; padding: 0; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+}
+.theme-toggle:hover { color: var(--accent); }
 
 /* 5. Index page ------------------------------------------------------------ */
 .intro { padding-top: var(--space-6); padding-bottom: var(--space-5); }
@@ -161,8 +192,8 @@ p:last-child { margin-bottom: 0; }
 .work-text p { color: var(--ink-2); max-width: 38ch; }
 .work-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto; }
 .work-image { grid-column: 6 / span 7; overflow: hidden; background: var(--paper-2); }
-.work-image img { width: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.work-link:hover .work-image img { transform: scale(1.02); }
+.work-image img { width: 100%; filter: var(--img-dim); transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .2s ease; }
+.work-link:hover .work-image img { transform: scale(1.02); filter: none; }
 .view-link { font-size: 0.9375rem; display: inline-flex; gap: 8px; align-items: center; }
 .view-link::after { content: "→"; transition: transform .2s ease; }
 .work-link:hover .view-link::after { transform: translateX(4px); }
@@ -170,7 +201,7 @@ p:last-child { margin-bottom: 0; }
 .work-item--soon .work-link { cursor: default; }
 .soon-panel {
   grid-column: 6 / span 7; aspect-ratio: 3 / 2;
-  background: var(--ink); color: var(--paper);
+  background: var(--panel-bg); color: var(--panel-ink);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: clamp(20px, 3vw, 40px);
 }
@@ -254,8 +285,9 @@ figure { margin: 0; }
   background: var(--paper-2); overflow: hidden; cursor: zoom-in;
   border: 0; padding: 0; display: block; width: 100%;
 }
-.fig .frame img { width: 100%; }
-.fig--detail .frame { background: #fff; outline: 1px solid var(--rule); }
+.fig .frame img { width: 100%; filter: var(--img-dim); transition: filter .2s ease; }
+.fig .frame:hover img { filter: none; }
+.fig--detail .frame { background: var(--detail-bg); outline: 1px solid var(--rule); }
 figcaption {
   display: grid; grid-template-columns: 4.5em 1fr; gap: 12px;
   margin-top: 14px; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2);
@@ -343,8 +375,9 @@ body.lightbox-open { overflow: hidden; }
 
 /* 12. Print ---------------------------------------------------------------- */
 @media print {
-  .site-header, .notes-toggle, .draft-banner, .lightbox { display: none !important; }
-  body { background: #fff; }
+  .site-header, .notes-toggle, .theme-toggle, .draft-banner, .lightbox { display: none !important; }
+  :root { --paper: #fff; --paper-2: #ebe9e3; --ink: #161615; --ink-2: #3d3d3a; --muted: #6e6d68; --rule: #d6d4cc; --img-dim: none; }
+  body { background: #fff; color: #161615; }
   .js .reveal { opacity: 1; transform: none; }
 }
 

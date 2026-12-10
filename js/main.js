@@ -21,6 +21,27 @@
     onScroll();
   }
 
+  /* 1b. Light / dark theme (dark by default; head script applies it before paint) */
+  var THEME_KEY = "kjf-theme";
+  var root = doc.documentElement;
+  var themeToggles = doc.querySelectorAll("[data-theme-toggle]");
+  function labelTheme() {
+    var dark = root.getAttribute("data-theme") !== "light";
+    themeToggles.forEach(function (btn) {
+      btn.textContent = dark ? "Light" : "Dark";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+  labelTheme();
+  themeToggles.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      labelTheme();
+    });
+  });
+
   /* 2. Editor notes ------------------------------------------------------ */
   var NOTES_KEY = "kjf-notes-v2"; /* hidden by default; the footer toggle shows them */
   var storage = {

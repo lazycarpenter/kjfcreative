@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="color-scheme" content="dark light">
+  <script>(function(d){d.classList.add("js");var t;try{t=localStorage.getItem("kjf-theme")}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark")})(document.documentElement);</script>
 </head>
 <body class="notes-off">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +28,7 @@
           <li><a href="../index.html#work" aria-current="page">Work</a></li>
           <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
+          <li><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">Light</button></li>
         </ul>
       </nav>
     </div>
