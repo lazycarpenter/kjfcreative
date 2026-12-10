@@ -22,7 +22,7 @@
   }
 
   /* 2. Editor notes ------------------------------------------------------ */
-  var NOTES_KEY = "kjf-notes";
+  var NOTES_KEY = "kjf-notes-v2"; /* hidden by default; the footer toggle shows them */
   var storage = {
     get: function () { try { return localStorage.getItem(NOTES_KEY); } catch (e) { return null; } },
     set: function (v) { try { localStorage.setItem(NOTES_KEY, v); } catch (e) {} }
@@ -38,7 +38,7 @@
       }
     });
   }
-  applyNotes(storage.get() || "on");
+  applyNotes(storage.get() || "off");
   toggles.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var next = body.classList.contains("notes-off") ? "on" : "off";

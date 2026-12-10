@@ -1,8 +1,8 @@
 # KJF Creative — portfolio site (static HTML)
 
-The source for kjfcreative.com: plain HTML, CSS and JS with no build step. Open `index.html` in any browser to preview it. Every push to `main` can publish the site automatically once a host is connected (see **Hosting** below).
+The source for kjfcreative.com: plain HTML, CSS and JS with no build step. Open `index.html` in any browser to preview it. It's hosted on GitHub Pages: every push to `main` republishes the site within a minute or two (see **Hosting** below).
 
-This repository is private, and it can stay that way: Netlify and Cloudflare Pages both deploy from private GitHub repos on their free plans. Only the published site is public.
+Because the repo is public, everything in it can be read, including this README and its list of open editor notes. Don't commit anything you wouldn't want seen (original client files, private notes).
 
 ## Folder structure
 
@@ -26,7 +26,7 @@ Paths are relative: pages in `projects/` reach shared files with `../css/`, `../
 
 ## Editor notes (yellow highlights)
 
-Every `[CONFIRM]` item from the case study drafts appears as a yellow "Confirm:" note in the page. Use **Hide editor notes** (banner or footer) to preview the clean version; the choice is remembered. Before going live, answer each note and delete its `<span class="confirm">…</span>`, or delete the banner `<div class="draft-banner">` once there are none left. A "What I solved" section that holds only a note disappears when notes are hidden.
+Every `[CONFIRM]` item from the case study drafts appears as a yellow "Confirm:" note in the page. Notes are **hidden by default**, so visitors to the live site see the clean version. Use **Show editor notes** in the footer to see them; the choice is remembered in that browser. Before going live, answer each note and delete its `<span class="confirm">…</span>`, or delete the banner `<div class="draft-banner">` once there are none left. A "What I solved" section that holds only a note disappears when notes are hidden.
 
 Open notes in this build:
 
@@ -99,35 +99,36 @@ All images come from your uploaded mockups, renamed and resized (about 40 MB of 
 
 Newsreader (headings, serif) and Inter (text) load from Google Fonts. Offline, the pages fall back to Georgia and Helvetica/Arial. To change them, edit the `<link>` in each page head and `--serif` / `--sans` at the top of `css/style.css`.
 
-## Hosting
+## Hosting (GitHub Pages)
 
-Pick one host. Both are free for a site this size, deploy from this private repo, and give you HTTPS on your own domain. Netlify has the simpler setup screens; Cloudflare Pages is the better choice if your domain's DNS is already at Cloudflare.
+One-time setup, done in the repo on github.com:
 
-### Option A: Netlify
+1. **Settings → General → Danger Zone → Change visibility → Public.** (GitHub Pages on a free account needs a public repo.)
+2. **Settings → Pages → Build and deployment:** Source **Deploy from a branch**, branch **main**, folder **/ (root)**. Save.
+3. After a minute the site is live at **https://lazycarpenter.github.io/kjfcreative/**. All links in the site are relative, so it works under that `/kjfcreative/` subpath and later at the domain root.
 
-1. Sign up at [app.netlify.com](https://app.netlify.com) with your GitHub account.
-2. **Add new site → Import an existing project → GitHub**, and allow Netlify to see `lazycarpenter/kjfcreative` (you can grant just this one repo).
-3. Settings: branch `main`, build command empty, publish directory empty (or `.`). Deploy.
-4. You get a preview address like `something.netlify.app`. Check it before touching the domain.
-5. **Domain management → Add a domain → kjfcreative.com.** Netlify then shows the DNS records to add. Either point your registrar's nameservers to Netlify DNS (easiest), or keep your registrar and add the records it lists: an `A` record for `kjfcreative.com` and a `CNAME` for `www` pointing to your `*.netlify.app` address.
-6. HTTPS turns on by itself once DNS resolves (minutes to a few hours).
+The empty `.nojekyll` file tells GitHub to publish the files as they are, without running them through Jekyll. Leave it in place.
 
-### Option B: Cloudflare Pages
+### Pointing kjfcreative.com at it (later)
 
-1. Sign up at [dash.cloudflare.com](https://dash.cloudflare.com).
-2. **Workers & Pages → Create application → Pages → Connect to Git** (the menu wording shifts now and then; you want the Pages option that imports a Git repository), and authorize GitHub for `lazycarpenter/kjfcreative`.
-3. Settings: production branch `main`, framework preset **None**, build command empty, build output directory `/`. Save and deploy.
-4. You get a preview address like `kjfcreative.pages.dev`. Check it first.
-5. **Custom domains → Set up a custom domain → kjfcreative.com** (and `www.kjfcreative.com`). If the domain's DNS is on Cloudflare, it adds the records for you; otherwise it lists the `CNAME` to add at your registrar, or offers to move the domain's DNS to Cloudflare.
+kjfcreative.com currently points at Cargo. Switching DNS moves visitors to this site, so do it once the editor notes are answered. Don't cancel Cargo until the new site loads on your domain with HTTPS.
 
-### Before you switch the domain
+1. **Settings → Pages → Custom domain:** enter `www.kjfcreative.com` and save. GitHub adds a `CNAME` file to the repo; keep it.
+2. At your domain registrar's DNS settings:
+   - `CNAME` record: `www` → `lazycarpenter.github.io`
+   - `A` records for the bare domain (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - Remove the old records that point to Cargo.
+3. Back in **Settings → Pages**, wait for the DNS check to pass, then tick **Enforce HTTPS**.
+4. Optional but recommended: **Settings (your account) → Pages → Add a domain** to verify kjfcreative.com, which stops anyone else claiming it on GitHub.
 
-kjfcreative.com currently points at Cargo. Changing DNS moves visitors to this site, so wait until the yellow editor notes are resolved, or at least hidden. Until then, share the `netlify.app` / `pages.dev` preview address. Don't cancel Cargo until the new site loads on your domain with HTTPS.
+Check GitHub's current instructions if a screen looks different: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+Netlify and Cloudflare Pages remain alternatives if you ever want the repo private again: both deploy private repos for free, with no build command and the repo root as the publish folder.
 
 ## Making changes
 
-- Edit files here (in Claude, on github.com, or in a local clone) and commit to `main`. The host republishes within a minute or two.
-- For bigger changes, work on a branch and open a pull request. Both hosts build a preview link for each pull request, so you can check it before merging.
+- Edit files here (in Claude, on github.com, or in a local clone) and commit to `main`. GitHub Pages republishes within a minute or two; the **Actions** tab shows each deploy.
+- For bigger changes, work on a branch and open a pull request, and preview it by opening `index.html` locally before merging.
 - New images: add a 2000px `name.jpg` and a 1000px `name-sm.jpg` in the project's folder under `images/`, matching the existing pairs.
 
 ## Moving to Cargo (if you go that way instead)
