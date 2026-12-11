@@ -101,7 +101,7 @@ All images come from your uploaded mockups, renamed and resized (about 40 MB of 
 
 ## Fonts
 
-Newsreader (headings, serif) and Inter (text) load from Google Fonts. Offline, the pages fall back to Georgia and Helvetica/Arial. To change them, edit the `<link>` in each page head and `--serif` / `--sans` at the top of `css/style.css`.
+Everything is set in Inter (sans-serif), loaded from Google Fonts. Offline, the pages fall back to Helvetica/Arial. To change it, edit the `<link>` in each page head and `--sans` at the top of `css/style.css`.
 
 ## Hosting (GitHub Pages)
 
