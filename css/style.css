@@ -4,6 +4,7 @@
    Structure: 1. Tokens  2. Base  3. Layout  4. Header & footer
               5. Index page  6. Project pages  7. Figures & captions
               8. Editor notes  9. Lightbox  10. Motion  11. Responsive  12. Print
+              13. Light theme type (serif)
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
@@ -24,6 +25,10 @@
   color-scheme: light;
 
   --sans: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --serif-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --serif-text: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
+  --font-body: var(--sans);   /* the light theme swaps these two for serifs (section 13) */
+  --font-head: var(--sans);
 
   --max: 1320px;
   --text: 40rem;              /* reading column, ~65 characters */
@@ -68,7 +73,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: var(--step-0);
   line-height: 1.65;
   font-feature-settings: "cv11", "ss01";
@@ -79,7 +84,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--sans); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 em { font-style: normal; }
@@ -338,3 +343,46 @@ body.lightbox-open { overflow: hidden; }
 
 /* Sections that hold only editor notes disappear when notes are hidden */
 body.notes-off .is-placeholder { display: none; }
+
+/* 13. Light theme type (serif) ----------------------------------------------
+   Dark theme stays Inter. Light theme is set in two serifs:
+   Newsreader (display optical sizes) for headings and large lines,
+   Source Serif 4 for body copy, captions, labels and navigation. */
+:root[data-theme="light"] {
+  --font-body: var(--serif-text);
+  --font-head: var(--serif-display);
+  --step-0: 1.0625rem;        /* 17px: serif text reads smaller than Inter at the same size */
+  --step-1: 1.25rem;
+}
+[data-theme="light"] body {
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  font-optical-sizing: auto;
+}
+[data-theme="light"] .intro h1,
+[data-theme="light"] .about-lead,
+[data-theme="light"] .contact-line,
+[data-theme="light"] .pull,
+[data-theme="light"] .project-dek,
+[data-theme="light"] .prose .lead,
+[data-theme="light"] .soon-panel .big,
+[data-theme="light"] .next-project .next-title,
+[data-theme="light"] .stat b {
+  font-family: var(--font-head);
+}
+[data-theme="light"] .intro h1 { font-weight: 350; letter-spacing: -0.015em; line-height: 1.15; }
+[data-theme="light"] .intro h1 em { font-style: italic; }
+[data-theme="light"] .project-title { font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+[data-theme="light"] .text-block h2,
+[data-theme="light"] .next-project .next-title { font-weight: 400; letter-spacing: -0.01em; }
+[data-theme="light"] .about-lead,
+[data-theme="light"] .contact-line,
+[data-theme="light"] .pull { font-weight: 350; letter-spacing: -0.01em; }
+[data-theme="light"] .soon-panel .big { font-weight: 400; letter-spacing: -0.03em; }
+[data-theme="light"] .work-text h3 { font-size: 1.25rem; font-weight: 400; letter-spacing: 0; }
+[data-theme="light"] .brand-mark { font-family: var(--font-head); font-size: 1.25rem; font-weight: 500; letter-spacing: 0; }
+[data-theme="light"] .section-head h2 { font-family: var(--font-body); font-weight: 600; }
+[data-theme="light"] .project-dek { line-height: 1.45; }
+[data-theme="light"] figcaption { font-size: 0.9375rem; }
+[data-theme="light"] .prose strong,
+[data-theme="light"] figcaption strong { font-weight: 600; }
