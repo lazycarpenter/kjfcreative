@@ -36,7 +36,7 @@ Open notes in this build:
 
 **index.html**
 - since 2011 / for X years
-- first?
+- the company's first?
 - what EasyCatalog connects to, e.g. a PIM, ERP export or spreadsheet
 - you'd stand behind that sentence with an example in an interview
 - add your email address and point this link to mailto:
@@ -51,6 +51,7 @@ Open notes in this build:
 - copy came from investor relations and corporate communications
 - the “Celebrating 100 Years” mark was yours, or came from corporate communications
 - what decision this spread shows
+- what stays the same from year to year (grid, type, chart style, the financial highlights page) and what you rebuild each time
 - theme name (“Building on Our Strengths”?), and whether you have files or a printed copy to photograph
 - pick one year and the hardest moment: a late letter, a theme change, a printer problem, a photo that fell through. One real incident belongs here.
 
