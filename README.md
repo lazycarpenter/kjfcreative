@@ -14,11 +14,12 @@ Because the repo is public, everything in it can be read, including this README 
 │   ├── esg-report-2024.html
 │   ├── annual-reports.html
 │   ├── sales-books.html
-│   └── palletizing-flyer.html
+│   ├── palletizing-flyer.html
+│   └── product-catalog.html
 ├── css/style.css               All styles (tokens, grid, figures, lightbox, print)
 ├── js/main.js                  Header, light/dark toggle, editor-notes toggle, lightbox, scroll reveal
 └── images/
-    ├── maps/  esg-2024/  annual-reports/  sales-books/  palletizing-flyer/
+    ├── maps/  esg-2024/  annual-reports/  sales-books/  palletizing-flyer/  catalog/
     └── <name>.jpg (2000px wide) and <name>-sm.jpg (1000px wide) for every image
 ```
 
@@ -77,6 +78,18 @@ Open notes in this build:
 **projects/palletizing-flyer.html**
 - renderings came from the vendor or Advanced Control Solutions; which system diagrams and icons are yours?
 - robot brand is Universal Robots
+
+**projects/product-catalog.html**
+- which parts you designed from scratch, inherited or maintained; how many editions
+- exact page count for this edition
+- where the product data came from (ERP export, PIM, spreadsheet) and who kept it current
+- who wrote the front section and supplied product photos and brand logos; did a printer or anyone else work on the files
+- is there a back-of-book index by part number or brand, and did you design it
+- why that table is organized by tank size with Item No. moved right, and whether that was your call or came from the product data
+- one more spread that broke the normal layout, and how you solved it
+- what it placed automatically (tables, prices, symbols, photos?) and what you still set by hand on each page
+- a production result you can stand behind, like how long a full update took or how many editions you have produced
+- you designed this spread, and who supplied the history
 
 **projects/sales-books.html**
 - who wrote the copy, who requested each book, and print quantities if known
