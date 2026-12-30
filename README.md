@@ -80,16 +80,13 @@ Open notes in this build:
 - robot brand is Universal Robots
 
 **projects/product-catalog.html**
-- which parts you designed from scratch, inherited or maintained; how many editions
 - exact page count for this edition
-- where the product data came from (ERP export, PIM, spreadsheet) and who kept it current
-- who wrote the front section and supplied product photos and brand logos; did a printer or anyone else work on the files
-- is there a back-of-book index by part number or brand, and did you design it
-- why that table is organized by tank size with Item No. moved right, and whether that was your call or came from the product data
+- where the product data came from (ERP export, PIM, spreadsheet)
+- is there a back-of-book index by part number or brand
+- why that table is organized by tank size with Item No. moved right
 - one more spread that broke the normal layout, and how you solved it
-- what it placed automatically (tables, prices, symbols, photos?) and what you still set by hand on each page
+- what it places automatically (tables, prices, symbols, photos?) and what is still set by hand
 - a production result you can stand behind, like how long a full update took or how many editions you have produced
-- you designed this spread, and who supplied the history
 
 **projects/sales-books.html**
 - who wrote the copy, who requested each book, and print quantities if known
