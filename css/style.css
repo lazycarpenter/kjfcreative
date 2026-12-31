@@ -277,7 +277,7 @@ figcaption strong { font-weight: 500; color: var(--ink-2); }
 .confirm {
   background: var(--note-bg); color: var(--note-ink);
   font-size: 0.85em; font-style: normal; line-height: 1.5;
-  padding: 1px 6px; border-radius: 3px;
+  padding: 1px 6px; border-radius: 3px; margin-left: 0.3em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .confirm::before { content: "Confirm: "; font-weight: 600; }
